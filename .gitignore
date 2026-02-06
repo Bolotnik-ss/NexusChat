@@ -31,17 +31,15 @@ qrc_*.cpp
 ui_*.h
 Makefile*
 *-build-*
+build/
 build-*
 
 # Исполняемые файлы и директории сборки
 debug/
 release/
-build/
 Client/debug/
 Client/release/
-Client/build/
 Server/debug/
 Server/release/
-Server/build/
 *.exe
 *.app

@@ -185,7 +185,7 @@ QString Database_Facade::Request(QString String, QTcpSocket* Socket, QVector<QTc
             Users->find(login)->Get_Chats()->push_back(chat);
 
             // История пишется в data/history/ через конструктор Conversation_Info
-            QString message = QDateTime::currentDateTime().toString("dd.MM.yyyy_HH:mm:ss: ") + login + " создал беседу.";
+            QString message = QDateTime::currentDateTime().toString("dd.MM.yyyy|HH:mm:ss: ") + login + " создал(а) чат.";
             QFile* History = Chats->find(chat).value()->Get_History();
             if(History->open(QIODevice::WriteOnly | QIODevice::Append)) {
                 History->write(QString("/s/%1/e/\n").arg(message).toUtf8());
@@ -213,7 +213,7 @@ QString Database_Facade::Request(QString String, QTcpSocket* Socket, QVector<QTc
                 Chats->find(chat).value()->Get_Members()->push_back(login);
                 Users->find(login)->Get_Chats()->push_back(chat);
 
-                QString message = QDateTime::currentDateTime().toString("dd.MM.yyyy_HH:mm:ss: ") + login + " вошел в чат.";
+                QString message = QDateTime::currentDateTime().toString("dd.MM.yyyy|HH:mm:ss: ") + login + " вош(ел/ла) в чат.";
                 QFile* History = Chats->find(chat).value()->Get_History();
                 if(History->open(QIODevice::WriteOnly | QIODevice::Append)) {
                     History->write(QString("/s/%1/e/\n").arg(message).toUtf8());
@@ -276,7 +276,7 @@ QString Database_Facade::Request(QString String, QTcpSocket* Socket, QVector<QTc
         QString body = match.captured(3);
 
         if(Chats->contains(chat)) {
-            QString formatted = QDateTime::currentDateTime().toString("HH:mm:ss ") + login + ": " + body;
+            QString formatted = QDateTime::currentDateTime().toString("dd.MM.yyyy|HH:mm:ss|") + login + ": " + body;
             QFile* History = Chats->find(chat).value()->Get_History();
             if(History->open(QIODevice::WriteOnly | QIODevice::Append)) {
                 History->write(QString("/s/%1/e/\n").arg(formatted).toUtf8());

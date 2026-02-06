@@ -30,7 +30,7 @@ MainWindow::MainWindow(QMainWindow* parent, Client* client)
     QWidget::setTabOrder(ui->Message, ui->Identificator);
 
     // Отображение приветствия
-    ui->Label_Chatlist->setText(QString("Список чатов пользователя: %1:").arg(client->Get_Login()));
+    ui->Label_Chatlist->setText(QString("Список чатов пользователя \"%1\":").arg(client->Get_Login()));
 
     // Запрос списка чатов с сервера командой /g/ (get)
     client->SendToServer(QString("/g/%1/e/").arg(client->Get_Login()));
