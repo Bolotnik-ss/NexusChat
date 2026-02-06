@@ -37,7 +37,7 @@ NexusChat — это легкий кроссплатформенный месс�
 1. Клонируйте репозиторий:
    ```bash
    git clone https://github.com/Bolotnik-ss/NexusChat.git
-   cd QtTamagotchi
+   cd NexusChat
    ```
 2. Откройте файл `NexusChat.pro` в **Qt Creator**.
 3. Выберите подходящий комплект (Kit) (например, Desktop Qt 6.x.x).
